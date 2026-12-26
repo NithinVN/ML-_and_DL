@@ -1,0 +1,120 @@
+#working atm program for practice from scratch 
+
+
+class Atm:
+  def __init__(self):
+    
+      self.pin=0
+      self.balance=0
+
+  def menu(self):
+
+      while True:
+            inp=int(input("""
+
+                  Welcome to the AtM:
+
+                  1.Enter 1 to create pin
+                  2.Enter 2 to deposit
+                  3.Enter 3 to withdrawl
+                  4.Enter 4 to check balance
+                  5.enter 5 to change pin
+            """))
+
+            if inp==1:
+              self.create_pin()
+            elif inp==2:
+              self.deposit()
+
+            elif inp==3:
+              self.withdrawl()
+
+            elif inp==4:
+              self.checkbalance()
+            elif inp==5:
+              self.changepin()
+            else:
+              print("nothing to do")
+
+  
+  def check_pin(self,check_pinn):
+
+    if check_pinn==self.pin:
+       return "proceed"
+    else:
+      return "wrong_pin"
+
+  
+  def create_pin(self):
+
+    inn=int(input())
+
+    self.pin=inn
+
+
+    print("pin created successfully")
+
+
+
+  def deposit(self):
+
+    bb=int(input("enter the pin:"))
+    st=self.check_pin(bb)
+
+    if st=="proceed":
+
+      amount=int(input())
+
+      self.balance=self.balance+amount
+
+    else:
+      print(st)
+
+  def withdrawl(self):
+
+    bcb=int(input("enter the pin:"))
+    st=self.check_pin(bcb)
+
+    if st=="proceed":
+
+      amount=int(input())
+
+      if(amount <= self.balance):
+        self.balance=self.balance-amount
+      else:
+        print("insufficient fnds")
+
+    else:
+
+      print(st)
+
+
+  def checkbalance(self):
+
+    bcb=int(input("enter the pin:"))
+    st=self.check_pin(bcb)
+
+    if st=="proceed":
+
+      print(self.balance)
+
+    else:
+      print(st)
+
+  def changepin(self):
+
+    bcb=int(input("enter the old pin:"))
+    st=self.check_pin(bcb)
+
+    if st=="proceed":
+
+      new_pin=int(input())
+
+      self.pin=new_pin
+
+    else:
+      print(st)
+
+sbi=Atm()
+  
+sbi.menu()
