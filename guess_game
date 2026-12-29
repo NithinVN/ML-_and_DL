@@ -1,0 +1,20 @@
+import random
+number=random.randint(1,100)
+
+ct=0
+val=True
+attempts=7
+while val:
+    inpt=int(input())
+    ct+=1
+    if ct==attempts and inpt!=number:
+        print("the correct number is :",number)
+        break
+    elif inpt==number:
+        print("guessed correct",inpt)
+        print("you took these many tries:",ct)
+        val=False
+    elif inpt > number:
+        print("Guess smaller")
+    else:
+        print("Guess Greater")
